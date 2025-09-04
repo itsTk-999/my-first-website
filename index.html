@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lil Tk Hotel</title>
+  <meta name="description" content="Azure Bay Hotel — coastal luxury, elegant rooms, curated dining, and serene spa experiences." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0e14;
+      --panel: #11151f;
+      --muted: #8b95a7;
+      --text: #eef2f8;
+      --brand: #5cc8ff;
+      --brand-2: #7ce3b3;
+      --accent: #ffd479;
+      --danger: #ff7a90;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+      --shadow-soft: 0 8px 18px rgba(0,0,0,.18);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1100px,92%);margin-inline:auto}
+    /* Nav */
+    header{position:sticky;top:0;z-index:50;background:rgba(11,14,20,.7);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px}
+    .logo-badge{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;box-shadow:var(--shadow-soft)}
+    .logo-badge span{font-weight:900;color:#0b0e14}
+    .links{display:flex;gap:22px;align-items:center}
+    .links a{padding:8px 10px;border-radius:10px;color:var(--muted);font-weight:600}
+    .links a:hover{background:rgba(255,255,255,.06);color:var(--text)}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:0;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#041014;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer;box-shadow:var(--shadow-soft)}
+    .btn.secondary{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.12)}
+    .menu-toggle{display:none}
+    /* Hero */
+    .hero{position:relative;min-height:80vh;display:grid;place-items:center;overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1460627390041-532a28402358?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover no-repeat;filter:brightness(.55)}
+    .hero-overlay{position:relative;z-index:2;text-align:center;padding:80px 0}
+    .kicker{color:var(--accent);font-weight:800;letter-spacing:1px;text-transform:uppercase}
+    .hero h1{font-size:clamp(34px,6vw,64px);line-height:1.08;margin:10px 0 16px}
+    .hero p{max-width:760px;margin:0 auto 22px;color:#cdd6e0}
+    .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    /* Sections */
+    section{padding:72px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+    section h2{font-size:clamp(26px,4vw,38px);margin:0 0 18px}
+    .sub{color:var(--muted);margin-top:-6px}
+    /* Rooms */
+    .grid{display:grid;gap:22px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .card{background:var(--panel);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    .card .body{padding:18px}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.06);font-size:12px;color:#cbd3df;font-weight:700}
+    .price{font-weight:900;font-size:22px}
+    .amenities{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+    .amenities span{background:rgba(255,255,255,.06);padding:6px 10px;border-radius:999px;font-size:12px;color:#cbd3df}
+    /* Services */
+    .services{display:grid;gap:18px;grid-template-columns:repeat(4,1fr)}
+    .service{background:var(--panel);padding:20px;border-radius:var(--radius);border:1px solid rgba(255,255,255,.06)}
+    .service h4{margin:6px 0 4px}
+    /* Gallery */
+    .masonry{columns:3 260px;column-gap:16px}
+    .masonry img{width:100%;border-radius:14px;margin:0 0 16px;border:1px solid rgba(255,255,255,.06)}
+    /* Testimonials */
+    .quote{background:linear-gradient(180deg,rgba(92,200,255,.09),rgba(255,255,255,0));border:1px solid rgba(92,200,255,.25)}
+    /* Contact */
+    form{display:grid;gap:12px}
+    input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;background:#0f1320;border:1px solid rgba(255,255,255,.12);color:var(--text)}
+    textarea{min-height:120px;resize:vertical}
+    label{font-size:14px;color:#cbd3df;font-weight:600}
+    .two{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+    /* Footer */
+    footer{padding:40px 0}
+    .footer-inner{display:grid;gap:18px;grid-template-columns:2fr 1fr 1fr}
+    .muted{color:var(--muted)}
+    .copyright{margin-top:16px;color:#9aa3b3;font-size:14px}
+    /* Mobile */
+    @media (max-width: 920px){
+      .grid-3{grid-template-columns:1fr 1fr}
+      .services{grid-template-columns:1fr 1fr}
+      .footer-inner{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      .links{display:none}
+      .menu-toggle{display:block}
+      .grid-3{grid-template-columns:1fr}
+      .services{grid-template-columns:1fr}
+      .two{grid-template-columns:1fr}
+      .footer-inner{grid-template-columns:1fr}
+    }
+    /* Mobile menu */
+    #mobileMenu{position:fixed;inset:0;background:rgba(11,14,20,.92);backdrop-filter:blur(8px);display:none;z-index:60}
+    #mobileMenu .wrap{padding:22px}
+    #mobileMenu a{display:block;padding:14px 10px;border-bottom:1px dashed rgba(255,255,255,.08);color:#dfe6f1;font-weight:700}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#home" aria-label="Azure Bay Hotel">
+        <span class="logo-badge"><span>TK</span></span>
+        <span>Lil Tk Hotel</span>
+      </a>
+      <nav class="links" aria-label="Primary">
+        <a href="#rooms">Rooms</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a class="btn" href="#booking" onclick="openBooking();return false;">Book Now</a>
+      </nav>
+      <button class="btn secondary menu-toggle" aria-label="Open menu" onclick="openMenu()">Menu</button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="wrap container">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div class="logo" id="mTitle"><span class="logo-badge"><span>AB</span></span><span>Menu</span></div>
+        <button class="btn secondary" onclick="closeMenu()">Close</button>
+      </div>
+      <a href="#rooms" onclick="closeMenu()">Rooms</a>
+      <a href="#services" onclick="closeMenu()">Services</a>
+      <a href="#gallery" onclick="closeMenu()">Gallery</a>
+      <a href="#contact" onclick="closeMenu()">Contact</a>
+      <a href="#booking" onclick="closeMenu();openBooking();return false;">Book Now</a>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero" id="home" aria-label="Welcome">
+    <div class="hero-overlay container">
+      <div class="kicker">Coastal luxury reimagined</div>
+      <h1>Wake up to ocean horizons.</h1>
+      <p>Stay steps from the shore in airy, artful spaces. Michelin-inspired dining, rooftop infinity pool, and spa rituals shaped by the tides. Your retreat awaits.</p>
+      <div class="hero-cta">
+        <a href="#rooms" class="btn">Explore Rooms</a>
+        <a href="#contact" class="btn secondary">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooms -->
+  <section id="rooms" aria-label="Rooms & Suites">
+    <div class="container">
+      <h2>Rooms & Suites</h2>
+      <p class="sub">Thoughtful details, plush textures, and postcard views in every category.</p>
+      <div class="grid grid-3" style="margin-top:18px">
+        <!-- Room 1 -->
+        <article class="card" aria-label="Deluxe King Room">
+          <img src="https://images.unsplash.com/photo-1707382061417-20db5a95d0ab?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Deluxe king room with warm wood and soft linen" />
+          <div class="body">
+            <div class="pill">Deluxe King</div>
+            <h3 style="margin:10px 0 8px">Cityside Deluxe</h3>
+            <p class="muted">25m² • King bed • Beach view • Smart TV</p>
+            <div class="amenities">
+              <span>Wi‑Fi</span><span>Rain Shower</span><span>Workspace</span><span>Minibar</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+              <div class="price">KES 8,500 <span class="muted" style="font-weight:600">/ night</span></div>
+              <button class="btn" onclick="openBooking('Cityside Deluxe')">Book</button>
+            </div>
+          </div>
+        </article>
+        <!-- Room 2 -->
+        <article class="card" aria-label="Ocean View Suite">
+          <img src="https://images.unsplash.com/photo-1536376072261-38c75010e6c9?q=80&w=1600&auto=format&fit=crop" alt="Ocean view suite with floor-to-ceiling windows" />
+          <div class="body">
+            <div class="pill">Signature Suite</div>
+            <h3 style="margin:10px 0 8px">Ocean View Suite</h3>
+            <p class="muted">45m² • King bed • Ocean view • Lounge</p>
+            <div class="amenities">
+              <span>Balcony</span><span>Espresso Bar</span><span>Soaking Tub</span><span>Butler</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+              <div class="price">KES 9,000 <span class="muted" style="font-weight:600">/ night</span></div>
+              <button class="btn" onclick="openBooking('Ocean View Suite')">Book</button>
+            </div>
+          </div>
+        </article>
+        <!-- Room 3 -->
+        <article class="card" aria-label="Garden Twin Room">
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1600&auto=format&fit=crop" alt="Serene twin room with garden terrace" />
+          <div class="body">
+            <div class="pill">Twin</div>
+            <h3 style="margin:10px 0 8px">Garden Twin</h3>
+            <p class="muted">28m² • Twin beds • Garden terrace</p>
+            <div class="amenities">
+              <span>Wi‑Fi 6</span><span>Walk‑in Shower</span><span>Tea Station</span><span>Smart TV</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+              <div class="price">KES 7,500 <span class="muted" style="font-weight:600">/ night</span></div>
+              <button class="btn" onclick="openBooking('Garden Twin')">Book</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services / Amenities -->
+  <section id="services" aria-label="Services & Amenities">
+    <div class="container">
+      <h2>Services & Amenities</h2>
+      <p class="sub">Everything you need to slow down, tune in, and feel restored.</p>
+      <div class="services" style="margin-top:18px">
+        <div class="service">
+          <div class="pill">Dining</div>
+          <h4>Azure Kitchen</h4>
+          <p class="muted">Seasonal plates, coastal produce, and a wood‑fire grill. Breakfast to late supper.</p>
+        </div>
+        <div class="service">
+          <div class="pill">Relax</div>
+          <h4>Rooftop Infinity Pool</h4>
+          <p class="muted">Swim above the shoreline with cabanas, cocktails, and sunsets.</p>
+        </div>
+        <div class="service">
+          <div class="pill">Wellness</div>
+          <h4>Tide Spa</h4>
+          <p class="muted">Hydrotherapy circuit, steam, and locally inspired body rituals.</p>
+        </div>
+        <div class="service">
+          <div class="pill">Business</div>
+          <h4>Events & Meetings</h4>
+          <p class="muted">Up to 200 guests • 3 configurable salons • AV & planning team.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" aria-label="Photo Gallery">
+    <div class="container">
+      <h2>Gallery</h2>
+      <p class="sub">A glimpse of the spaces awaiting your arrival.</p>
+      <div class="masonry" style="margin-top:18px">
+        <img src="https://plus.unsplash.com/premium_photo-1661962404533-33400e6bc094?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8TG9iYnklMjB3aXRoJTIwc2N1bHB0dXJhbCUyMGxpZ2h0aW5nfGVufDB8fDB8fHww" alt="Lobby with sculptural lighting" />
+        <img src="https://images.unsplash.com/photo-1503003378590-66f89f543bc6?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Sunlit pool deck" />
+        <img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?q=80&w=1600&auto=format&fit=crop" alt="Signature cocktail" />
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=1600&auto=format&fit=crop" alt="Spa treatment room" />
+        <img src="https://images.unsplash.com/photo-1501556424050-d4816356b73e?q=80&w=1600&auto=format&fit=crop" alt="Rooftop restaurant at dusk" />
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1600&auto=format&fit=crop" alt="Breakfast spread" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section aria-label="Guest Reviews">
+    <div class="container">
+      <h2>What Guests Say</h2>
+      <div class="grid grid-3" style="margin-top:18px">
+        <article class="card quote">
+          <div class="body">
+            <p>“Waking up to that ocean skyline felt unreal. Service was effortless and kind.”</p>
+            <p class="muted">— Aisha, Nairobi</p>
+          </div>
+        </article>
+        <article class="card quote">
+          <div class="body">
+            <p>“The spa hydrotherapy circuit is a must. I left renewed.”</p>
+            <p class="muted">— Luca, Rome</p>
+          </div>
+        </article>
+        <article class="card quote">
+          <div class="body">
+            <p>“We hosted our offsite here— flawless AV and a terrace reception we still talk about.”</p>
+            <p class="muted">— Njeri, Kilimani</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" aria-label="Contact & Location">
+    <div class="container">
+      <h2>Contact</h2>
+      
+      <p class="sub">Write to us. We typically reply within 1 business day.</p>
+      <div class="grid" style="grid-template-columns:1.2fr .8fr;gap:26px;margin-top:10px">
+        <form onsubmit="event.preventDefault();alert('Message sent!');this.reset();">
+          <div class="two">
+            <div>
+              <label for="name">Full Name</label>
+              <input id="name" name="name" required placeholder="Nande" />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required placeholder="nande@email.com" />
+            </div>
+          </div>
+          <div class="two">
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" placeholder="+254 700 000 000" />
+            </div>
+            <div>
+              <label for="topic">Topic</label>
+              <select id="topic" name="topic">
+                <option>General</option>
+                <option>Reservation</option>
+                <option>Events</option>
+                <option>Press</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <form action="/send-message" method="POST">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="How can we help?" required></textarea>
+          </div>
+          <button class="btn" type="submit">Send Message</button>
+        </form>
+        <aside class="card">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop" alt="Azure coastline" />
+          <div class="body">
+            <h3>Find Us</h3>
+            <p class="muted">Kiambu, Juja Gate C • Open 24/7</p>
+            <p class="muted">Tel: +254 743 954 634<br>Email: liltk0998@gmail.com</p>
+            <div style="margin-top:10px">
+              <iframe
+        src="https://www.google.com/maps?q=Resource+Juja+Gate+C,+Kiambu,+Kenya&output=embed"
+        width="100%" height="180" style="border-radius:12px;border:0;"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="logo" style="margin-bottom:10px"><span class="logo-badge"><span>TK</span></span><span>Lil Tk Hotel</span></div>
+        <p class="muted">Hospitality crafted with care on the Kenyan coast. © <span id="year"></span> Lil Tk Holdings.</p>
+        <p class="copyright">
+          <a href="privacy.html" class="muted" target="_blank">Privacy & Terms</a> • 
+          <a href="careers.html" class="muted" target="_blank">Careers</a>
+        </p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <p><a class="muted" href="#rooms">Rooms & Suites</a><br>
+        <a class="muted" href="#services">Dining & Spa</a><br>
+        <a class="muted" href="#gallery">Gallery</a><br>
+        <a class="muted" href="#contact">Contact</a></p>
+      </div>
+      
+        <div>
+  <h4>Follow</h4>
+  <p style="display:flex;gap:16px;">
+    <a class="muted" href="https://instagram.com/kijana_humble" target="_blank" aria-label="Instagram">
+      <!-- Instagram SVG -->
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#E1306C"/><path d="M12 7.5A4.5 4.5 0 1 0 12 16.5A4.5 4.5 0 1 0 12 7.5Z" stroke="#fff" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="#fff"/></svg>
+    </a>
+    <a class="muted" href="https://facebook.com/Felix Mutai" target="_blank" aria-label="Facebook">
+      <!-- Facebook SVG -->
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#1877F3"/><path d="M16 8h-2a2 2 0 0 0-2 2v2H9v2h3v4h2v-4h2l1-2h-3v-2a1 1 0 0 1 1-1h2V8z" fill="#fff"/></svg>
+    </a>
+    <a class="muted" href="https://twitter.com/Lil_tk001" target="_blank" aria-label="X">
+      <!-- X (Twitter) SVG -->
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/><path d="M7 7h3.5l2.5 3.5L16.5 7H19l-5 7 5 7h-2.5l-2.5-3.5L7.5 21H5l5-7-5-7z" fill="#fff"/></svg>
+    </a>
+  </p>
+</div>
+      </div>
+    
+  </footer>
+
+  <!-- Booking Modal -->
+  <dialog id="booking" style="border:none;border-radius:20px;max-width:min(720px,92%);padding:0;background:var(--panel);color:var(--text)">
+    <form method="dialog">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.08)">
+        <strong>Book Your Stay</strong>
+        <button class="btn secondary" value="cancel" onclick="closeBooking()">Close</button>
+      </div>
+    </form>
+    <div style="display:grid;gap:0;grid-template-columns:1.1fr .9fr;min-height:380px">
+      <div style="padding:18px">
+        <form onsubmit="event.preventDefault();alert('Booking requested! We\'ll be in touch.');this.reset();closeBooking();">
+          <div class="two">
+            <div>
+              <label for="checkin">Check‑in</label>
+              <input id="checkin" type="date" required />
+            </div>
+            <div>
+              <label for="checkout">Check‑out</label>
+              <input id="checkout" type="date" required />
+            </div>
+          </div>
+          <div class="two">
+            <div>
+              <label for="guests">Guests</label>
+              <select id="guests">
+                <option>1</option><option>2</option><option>3</option><option>4</option>
+              </select>
+            </div>
+            <div>
+              <label for="roomtype">Room Type</label>
+              <select id="roomtype">
+                <option>Cityside Deluxe</option>
+                <option>Ocean View Suite</option>
+                <option>Garden Twin</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="fullname">Full Name</label>
+            <input id="fullname" placeholder="Jane Doe" required />
+          </div>
+          <div>
+            <label for="email2">Email</label>
+            <input id="email2" type="email" placeholder="jane@email.com" required />
+          </div>
+          <button class="btn" type="submit" style="margin-top:6px">Request Booking</button>
+        </form>
+      </div>
+      <div style="background:url('https://images.unsplash.com/photo-1483000805330-4eaf0a0d82da?q=80&w=1200&auto=format&fit=crop') center/cover;min-height:380px"></div>
+    </div>
+  </dialog>
+
+  <script>
+    const mobileMenu = document.getElementById('mobileMenu');
+    const booking = document.getElementById('booking');
+    const year = document.getElementById('year');
+    year.textContent = new Date().getFullYear();
+    function openMenu(){ mobileMenu.style.display='block'; }
+    function closeMenu(){ mobileMenu.style.display='none'; }
+    function openBooking(room){ if(room){ document.getElementById('roomtype').value = room; } booking.showModal(); }
+    function closeBooking(){ booking.close(); }
+
+    // Smooth anchor scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){ e.preventDefault(); window.scrollTo({top: el.offsetTop-70, behavior:'smooth'}); }
+      });
+    });
+  </script>
+
+  <!--
+    ✅ How to split into pages later
+    - Duplicate this file and keep the header/footer styles.
+    - Create rooms.html, services.html, gallery.html, contact.html.
+    - Replace section content per page and update the nav links to the file paths.
+    - Move the <style> block into /assets/styles.css and <script> into /assets/app.js.
+  -->
+</body>
+</html>
